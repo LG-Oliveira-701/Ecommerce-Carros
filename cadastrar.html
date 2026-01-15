@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Cadastrar Novo Carro</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>LG Motors</h1>
+    <nav>
+      <a href="index.html">Início</a>
+      <a href="cadastrar.html">Cadastrar Carro</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Cadastrar Novo Veículo</h2>
+    <form class="form-cadastro" action="#" method="POST" enctype="multipart/form-data">
+      <label>
+        Marca:<br>
+        <input type="text" name="marca" required>
+      </label><br><br>
+
+      <label>
+        Modelo:<br>
+        <input type="text" name="modelo" required>
+      </label><br><br>
+
+      <label>
+        Ano:<br>
+        <input type="number" name="ano" required>
+      </label><br><br>
+
+      <label>
+        Preço:<br>
+        <input type="number" name="preco" required>
+      </label><br><br>
+
+      <label>
+        Descrição:<br>
+        <textarea name="descricao" rows="4" required></textarea>
+      </label><br><br>
+
+      <label>
+        Foto do carro:<br>
+        <input type="file" name="foto" accept="image/*">
+      </label><br><br>
+
+      <button type="submit">Cadastrar</button>
+    </form>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 LG Motors</p>
+  </footer>
+</body>
+</html>

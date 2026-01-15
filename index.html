@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>LG Motors</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="pagina"> <!-- INÍCIO do wrapper -->
+
+    <header>
+      <button id="toggle-tema">🌙 Modo Escuro</button>
+      <h1>LG Motors</h1>
+      <nav>
+        <a href="index.html">Início</a>
+        <a href="cadastrar.html">Cadastrar Carro</a>
+      </nav>
+    </header>
+    
+    <div class="container">
+      <!-- Filtro lateral -->
+      <aside class="filtro">
+        <h3>Filtrar Carros</h3>
+
+        <label for="filtro-marca">Marca:</label>
+        <select id="filtro-marca">
+          <option value="">Todas</option>
+        </select>
+
+        <label for="filtro-modelo">Modelo:</label>
+        <select id="filtro-modelo">
+          <option value="">Todos</option>
+        </select>
+
+        <label for="ano-min">Ano (De):</label>
+        <input type="number" id="ano-min" placeholder="Ex: 2000">
+
+        <label for="ano-max">Ano (Até):</label>
+        <input type="number" id="ano-max" placeholder="Ex: 2023">
+
+        <label for="preco-min">Preço (De):</label>
+        <input type="number" id="preco-min" value="0">
+
+        <label for="preco-max">Preço (Até):</label>
+        <input type="number" id="preco-max" placeholder="Ex: 30000">
+
+        <label for="ordenar">Ordenar por:</label>
+        <select id="ordenar">
+          <option value="">Padrão</option>
+          <option value="preco-asc">Menor preço</option>
+          <option value="preco-desc">Maior preço</option>
+          <option value="ano-desc">Ano mais novo</option>
+          <option value="ano-asc">Ano mais antigo</option>
+        </select>
+
+        <button id="aplicar-filtro">Aplicar</button>
+      </aside>
+
+      <!-- Listagem de carros -->
+      <main class="carros">
+        <h2>Carros em Destaque!</h2>
+        <h3>Para mais informações, esclarecimento de dúvidas ou mais imagens do veículo, consulte o proprietário.</h3>
+        <div class="carros-lista">
+          <!-- Cards de veículos (mesmo conteúdo) -->
+          <div class="carro" data-marca="Fiat" data-modelo="Uno" data-ano="2015" data-preco="25000">
+            <img src="carro 1.jpeg" alt="Fiat Uno 2015 1.0 Flex, cor preta">
+            <h3>Fiat Uno 2015 1.0 Flex</h3>
+            <p>2015</p>
+            <p>R$ 25.000</p>
+            <a href="carro 1.html">Ver Detalhes</a>
+          </div>
+
+          <div class="carro" data-marca="Chevrolet" data-modelo="Onix" data-ano="2018" data-preco="40000">
+            <img src="carro 2.webp" alt="Chevrolet Onix 2018 1.0 Flex, cor branca">
+            <h3>Chevrolet Onix 2018 1.0 Flex</h3>
+            <p>2018</p>
+            <p>R$ 40.000</p>
+            <a href="carro 2.html">Ver detalhes</a>
+          </div>
+
+          <div class="carro" data-marca="Volkswagen" data-modelo="Gol" data-ano="2016" data-preco="30000">
+            <img src="carro 3.jpg" alt="Volkswagen Gol 2016 1.6, cor branca">
+            <h3>Volkswagen Gol 2016 1.6</h3>
+            <p>2016</p>
+            <p>R$ 30.000</p>
+            <a href="carro 3.html">Ver detalhes</a>
+          </div>
+
+          <div class="carro" data-marca="Honda" data-modelo="Civic" data-ano="2019" data-preco="75000">
+            <img src="carro 4.jpeg" alt="Honda Civic 2.0 Ex 2019, cor grafite">
+            <h3>Honda Civic 2.0 Ex 2019</h3>
+            <p>2019</p>
+            <p>R$ 75.000</p>
+            <a href="carro 4.html">Ver detalhes</a>
+          </div>
+
+          <div class="carro" data-marca="Honda" data-modelo="Civic EG6" data-ano="1994" data-preco="42000">
+            <img src="carro 5.jpg" alt="Honda Civic EG6 1.6 1994, cor cinza escuro">
+            <h3>Honda Civic EG6 1.6 1994</h3>
+            <p>1994</p>
+            <p>R$ 42.000</p>
+            <a href="carro 5.html">Ver detalhes</a>
+          </div>
+
+          <div class="carro" data-marca="Renault" data-modelo="Kwid" data-ano="2020" data-preco="35000">
+            <img src="carro 6.jpg" alt="Renault Kwid 2020 1.0 Flex, cor branca">
+            <h3>Renault Kwid 2020 1.0 Flex</h3>
+            <p>2020</p>
+            <p>R$ 35.000</p>
+            <a href="carro 6.html">Ver detalhes</a>
+          </div>
+        </div>
+      </main>
+
+      <!-- Parceiros -->
+      <aside class="parceiros">
+        <h3>Parceiros</h3>
+        <ul>
+          <li><a href="#">Site A</a></li>
+          <li><a href="#">Site B</a></li>
+        </ul>
+      </aside>
+    </div>
+
+    <!-- Rodapé -->
+    <footer>
+      <p>&copy; 2025 LG Motors</p>
+    </footer>
+
+  </div> <!-- FIM do wrapper .pagina -->
+
+  <!-- Script JavaScript -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const filtroMarca = document.getElementById("filtro-marca");
+      const filtroModelo = document.getElementById("filtro-modelo");
+      const anoMin = document.getElementById("ano-min");
+      const anoMax = document.getElementById("ano-max");
+      const precoMin = document.getElementById("preco-min");
+      const precoMax = document.getElementById("preco-max");
+      const botaoFiltrar = document.getElementById("aplicar-filtro");
+
+      const carros = document.querySelectorAll(".carro");
+
+      const marcas = new Set();
+      const modelos = new Set();
+
+      carros.forEach(carro => {
+        marcas.add(carro.dataset.marca);
+        modelos.add(carro.dataset.modelo);
+      });
+
+      marcas.forEach(marca => {
+        const option = document.createElement("option");
+        option.value = marca;
+        option.textContent = marca;
+        filtroMarca.appendChild(option);
+      });
+
+      modelos.forEach(modelo => {
+        const option = document.createElement("option");
+        option.value = modelo;
+        option.textContent = modelo;
+        filtroModelo.appendChild(option);
+      });
+
+      function normalizar(texto) {
+        return texto?.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "") || "";
+      }
+
+      botaoFiltrar.addEventListener("click", () => {
+        const marca = normalizar(filtroMarca.value);
+        const modelo = normalizar(filtroModelo.value);
+        const anoMinVal = parseInt(anoMin.value) || 0;
+        const anoMaxVal = parseInt(anoMax.value) || 9999;
+        const precoMinVal = parseFloat(precoMin.value) || 0;
+        const precoMaxVal = parseFloat(precoMax.value) || Infinity;
+
+        carros.forEach(carro => {
+          const cMarca = normalizar(carro.dataset.marca);
+          const cModelo = normalizar(carro.dataset.modelo);
+          const cAno = parseInt(carro.dataset.ano) || 0;
+          const cPreco = parseFloat(carro.dataset.preco) || 0;
+
+          const correspondeMarca = !marca || cMarca.includes(marca);
+          const correspondeModelo = !modelo || cModelo.includes(modelo);
+          const correspondeAno = cAno >= anoMinVal && cAno <= anoMaxVal;
+          const correspondePreco = cPreco >= precoMinVal && cPreco <= precoMaxVal;
+
+          carro.style.display = (correspondeMarca && correspondeModelo && correspondeAno && correspondePreco) ? "flex" : "none";
+        });
+      });
+    });
+  </script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const botaoTema = document.getElementById("toggle-tema");
+
+      botaoTema.addEventListener("click", () => {
+        document.body.classList.toggle("modo-escuro");
+
+        const estaEscuro = document.body.classList.contains("modo-escuro");
+        botaoTema.textContent = estaEscuro ? "☀️ Modo Claro" : "🌙 Modo Escuro";
+      });
+    });
+  </script>
+</body>
+</html>
